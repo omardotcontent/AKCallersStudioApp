@@ -1,0 +1,52 @@
+<relevant_code>
+
+
+
+<file file_path=/src/main/java/me/omaromar93/akcallersstudioapp/Utilities/CustomFPSCounter.java>
+
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    break;
+                }
+            }
+        });
+        animationThread.setDaemon(true);
+        animationThread.start();
+    }
+
+    public static CustomFPSCounter getInstance() {
+        if (instance == null) {
+            instance = new CustomFPSCounter();
+        }
+        return instance;
+    }
+
+    public void addToScene(final BorderPane root) {
+        Platform.runLater(() -> {
+            if (root.getTop() != null) {
+                fpsLabel.setTranslateX(0);
+                fpsLabel.setTranslateY(0);
+                HBox tilebar = (HBox) root.getTop();
+                tilebar.getChildren().add(fpsLabel);
+                AnimationManager.INSTANCE.playToNode(
+                        List.of("moveY"),
+                        List.of(AnimationManager.EasingType.EXPONENTIAL_OUT),
+                        List.of(-100F), List.of(0f),
+                        fpsLabel,
+                        1,
+                        1.5f);
+            }
+        });
+    }
+
+    public void stop() {
+        running = false;
+    }
+}
+
+
+</file>
+
+
+
+</relevant_code>

@@ -1,0 +1,104 @@
+@font-face {
+  -fx-font-family: "Montserrat SemiBold";
+  src: url("Montserrat-SemiBold.ttf") format("truetype");
+}
+
+/* Global styles for all text nodes */
+* {
+  -fx-font-family: "Montserrat SemiBold";
+  -fx-font-size: 15px;
+}
+
+.login {
+  -fx-background-color: white;
+  -fx-background-image: url("https://i.ibb.co/2KdqYRJ/84e1f2-075932ac450b47f092febca8ba0a9ce6-mv2.jpg");
+  -fx-background-size: cover;
+  -fx-background-position: center center;
+  -fx-background-repeat: no-repeat;
+}
+
+
+.default {
+    -fx-background-color: white;
+}
+
+.scroller .scroll-bar {
+    -fx-background-color: #bdbdbd; /* Transparent background */
+    -fx-background-radius: 0px 10px 10px 0px;
+}
+
+.scroller {
+        -fx-background-color: transparent;
+}
+
+.scroller .scroll-bar:vertical .thumb {
+    -fx-background-color: #333; /* Dark gray thumb */
+    -fx-background-radius: 5px; /* Rounded corners for the thumb */
+}
+
+.scroller .scroll-bar:vertical .track {
+    -fx-background-color: transparent; /* Transparent track */
+    -fx-background-radius: 5px; /* Rounded corners for the track */
+}
+
+.scroller .viewport {
+    -fx-background-radius: 10px;
+}
+
+.scroller .scroll-bar:vertical .increment-button,
+.scroller .scroll-bar:vertical .decrement-button {
+    -fx-background-color: transparent; /* Transparent buttons */
+    -fx-padding: 0; /* Remove padding */
+}
+
+.scroller .scroll-bar:vertical .increment-arrow,
+.scroller .scroll-bar:vertical .decrement-arrow {
+    -fx-shape: " "; /* Hide the arrows */
+}
+
+
+
+.box {
+    -fx-background-color: #F2F2F2;
+}
+
+.boxdark {
+    -fx-background-color: #dbdbdb;
+}
+
+.boxdarker {
+    -fx-background-color: #bdbdbd;
+}
+
+.boxgreen {
+  -fx-background-color: #3c9500d0;
+}
+
+
+.button {
+  -fx-background-radius: 30px;
+  -fx-background-color: white;
+
+}
+
+.popup {
+  -fx-background-color: #3c9500d0;
+  -fx-background-radius: 30px;
+  -fx-text-fill: white;
+}
+
+
+.textfield {
+  -fx-background-color: white;
+  -fx-background-radius: 5px;
+}
+
+.text-area {
+	-fx-background-color: gray;
+}
+.text-area .content {
+
+	-fx-background-color: lightgray;
+	-fx-background-insets: 0;
+	-fx-background-radius: 0px;
+}

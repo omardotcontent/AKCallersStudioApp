@@ -1,0 +1,278 @@
+<passage file_path=/src/main/java/me/omaromar93/akcallersstudioapp/Utilities/CustomFPSCounter.java>
+    public static CustomFPSCounter getInstance() {
+        if (instance == null) {
+            instance = new CustomFPSCounter();
+        }
+        return instance;
+    }
+
+    public void addToScene(final BorderPane root) {
+        Platform.runLater(() -> {
+            if (root.getTop() != null) {
+                fpsLabel.setTranslateX(0);
+                fpsLabel.setTranslateY(0);
+                HBox tilebar = (HBox) root.getTop();
+                tilebar.getChildren().add(fpsLabel);
+                AnimationManager.INSTANCE.playToNode(
+                        List.of("moveY"),
+                        List.of(AnimationManager.EasingType.EXPONENTIAL_OUT),
+                        List.of(-100F), List.of(0f),
+                        fpsLabel,
+                        1,
+                        1.5f);
+            }
+        });
+    }
+
+    public void stop() {
+        running = false;
+    }
+}
+
+</passage>
+<passage file_path=/src/main/java/me/omaromar93/akcallersstudioapp/Utilities/CustomFPSCounter.java>
+package me.omaromar93.akcallersstudioapp.Utilities;
+
+import javafx.application.Platform;
+import javafx.scene.control.Label;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+
+import java.util.List;
+
+public class CustomFPSCounter {
+
+</passage>
+<passage file_path=/src/main/java/me/omaromar93/akcallersstudioapp/LoginController.java>
+    @FXML
+    public void onLogin() {
+        System.out.println("Checking Information");
+        SQLManager sm = SQLManager.INSTANCE;
+        if (sm.executeCondition("SELECT 1 FROM Users WHERE email = ? AND password = ?", List.of(email.getText(), password.getText()), true)) {
+            AppCore.INSTANCE.endBackgroundLoop("Login Thread");
+            ClientManager.INSTANCE.setDisplayname(sm.executeString(email.getText(), "displayname", "SELECT displayname FROM Users WHERE email = ?", false));
+            ClientManager.INSTANCE.setUsername(sm.executeString(email.getText(), "username", "SELECT username FROM Users WHERE email = ?", false));
+            sm.closeResources();
+            AppCore.INSTANCE.changeScene((Stage) main.getScene().getWindow(), "/Pages/Main.fxml");
+            return;
+        }
+        System.out.println("User Doesn't Exist");
+    }
+}
+</passage>
+<passage file_path=/src/main/java/me/omaromar93/akcallersstudioapp/Utilities/CustomFPSCounter.java>
+    private CustomFPSCounter() {
+        fpsLabel = new Label();
+
+        // Custom animation loop
+        Thread animationThread = new Thread(() -> {
+            while (running) {
+                long now = System.nanoTime();
+                frames++;
+                if (now - lastUpdate >= 1_000_000_000) {
+                    final int fps = frames;
+                    Platform.runLater(() -> fpsLabel.setText("FPS: " + fps));
+                    frames = 0;
+                    lastUpdate = now;
+                }
+                try {
+                    Thread.sleep(1); // Adjust the sleep time as needed
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    break;
+                }
+            }
+        });
+        animationThread.setDaemon(true);
+        animationThread.start();
+    }
+
+    public static CustomFPSCounter getInstance() {
+
+</passage>
+<passage file_path=/src/main/java/me/omaromar93/akcallersstudioapp/LoginController.java>
+public class LoginController {
+
+    @FXML
+    private VBox popup;
+
+    @FXML
+    private PasswordField password;
+
+    @FXML
+    private TextField email;
+
+    @FXML
+    private Button login;
+
+    @FXML
+    private BorderPane main;
+
+    @FXML
+    public void initialize() {
+        AppCore.INSTANCE.setupTileBar(true, true, main, true);
+        AnimationManager.INSTANCE.playToNode(
+                List.of("fade", "scaleX", "scaleY"),
+                List.of(AnimationManager.EasingType.EXPONENTIAL_OUT, AnimationManager.EasingType.QUART_OUT, AnimationManager.EasingType.QUART_OUT),
+                List.of(0f, 1.5f, 1.5f), List.of(1f, 1f, 1f),
+                popup,
+                1,
+                0.5f);
+        AppCore.INSTANCE.runBackgroundLoop("Login Thread",
+                () -> login.setDisable(password.getText().isEmpty() || !email.getText().matches("^[\\w-.]+@([\\w-]+\\.)+[\\w-]{2,10}$")));
+    }
+
+    @FXML
+
+</passage>
+<passage file_path=/src/main/java/me/omaromar93/akcallersstudioapp/LoginController.java>
+package me.omaromar93.akcallersstudioapp;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+import me.omaromar93.akcallersstudioapp.Utilities.AnimationManager;
+import me.omaromar93.akcallersstudioapp.Utilities.AppCore;
+import me.omaromar93.akcallersstudioapp.Utilities.ClientManager;
+import me.omaromar93.akcallersstudioapp.Utilities.SQLManager;
+
+import java.util.List;
+
+public class LoginController {
+
+</passage>
+<passage file_path=/src/main/java/me/omaromar93/akcallersstudioapp/Utilities/SQLManager.java>
+    public void closeResources() {
+        try {
+            System.out.println("closing resources...");
+            if (resultSet != null) resultSet.close();
+            if (preparedStatement != null) preparedStatement.close();
+            if (connection != null) connection.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
+
+        }
+    }
+
+    private void connectToDatabase() {
+        try {
+            // Load the MySQL JDBC driver
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            // Establish the connection
+            connection = DriverManager.getConnection(URL, USER, PASSWORD);
+            System.out.println("Connection successful!");
+
+        } catch (ClassNotFoundException e) {
+            System.out.println("MySQL JDBC driver not found.");
+            e.printStackTrace();
+        } catch (SQLException e) {
+            System.out.println("Connection failed.");
+            e.printStackTrace();
+        }
+    }
+
+
+}
+</passage>
+<passage file_path=/src/main/java/me/omaromar93/akcallersstudioapp/Utilities/SQLManager.java>
+    public String executeString(String seercher, String getter, String sql, boolean connect) {
+        if (connect) connectToDatabase();
+        try {
+            preparedStatement = connection.prepareStatement(sql);
+            preparedStatement.setString(1, seercher);
+            resultSet = preparedStatement.executeQuery();
+
+            // Ensure there is at least one row in the result set
+            if (resultSet.next()) {
+                String result = resultSet.getString(getter);
+                return result;
+            } else {
+                System.err.println("No results found for query.");
+                return null;
+            }
+        } catch (SQLException e) {
+            closeResources();
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+
+
+
+
+
+    public void closeResources() {
+
+</passage>
+<passage file_path=/src/main/java/me/omaromar93/akcallersstudioapp/Utilities/ClientManager.java>
+package me.omaromar93.akcallersstudioapp.Utilities;
+
+public class ClientManager {
+    public static ClientManager INSTANCE;
+
+    private String displayname,username;
+
+
+    public ClientManager() {
+        INSTANCE = this;
+    }
+
+    public String getDisplayname() {
+        return displayname;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setDisplayname(String displayname) {
+        this.displayname = displayname;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+}
+
+</passage>
+<passage file_path=/src/main/java/me/omaromar93/akcallersstudioapp/Utilities/SQLManager.java>
+public class SQLManager {
+
+    public static SQLManager INSTANCE;
+    private static final String URL = "jdbc:mysql://45.88.108.162:3306/db_26828";
+    private static final String USER = "db_26828";
+    private static final String PASSWORD = "4nb0x5C7TNhpMmlLlkgF";
+    Connection connection = null;
+    PreparedStatement preparedStatement = null;
+    ResultSet resultSet = null;
+
+    public SQLManager() {
+        INSTANCE = this;
+    }
+
+    public boolean executeCondition(String sql, List<String> prepare, boolean connect) {
+        if(connect) connectToDatabase();
+        try {
+            preparedStatement = connection.prepareStatement(sql);
+
+            for (int i = 0; i < prepare.size(); i++) {
+                preparedStatement.setString(i+1, prepare.get(i));
+            }
+            resultSet = preparedStatement.executeQuery();
+            return resultSet.next();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            closeResources();
+            return false;
+        }
+    }
+
+    public String executeString(String seercher, String getter, String sql, boolean connect) {
+
+</passage>

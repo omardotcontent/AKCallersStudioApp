@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane fx:id="main" prefHeight="580.0" prefWidth="1065.0" styleClass="default" stylesheets="@../Main.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="me.omaromar93.akcallersstudioapp.LoadingController">
+   <center>
+      <VBox fx:id="ui" alignment="CENTER" prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+         <ImageView fitHeight="57.0" fitWidth="249.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+               <Image url="@../images/akcallers_cover.png"/>
+            </image>
+         </ImageView>
+         <Text fx:id="loading" strokeType="OUTSIDE" strokeWidth="0.0" text="Connecting to server..."
+               textAlignment="CENTER"/>
+      </VBox>
+   </center>
+</BorderPane>

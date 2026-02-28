@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.paint.LinearGradient?>
+<?import javafx.scene.paint.Stop?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane fx:id="main" styleClass="login" stylesheets="@../Main.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="me.omaromar93.akcallersstudioapp.LoginController">
+   <center>
+      <VBox fx:id="popup" alignment="CENTER" fillWidth="false" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="330.0" prefWidth="548.0" spacing="20.0" styleClass="popup" BorderPane.alignment="CENTER">
+         <children>
+            <ImageView fitHeight="64.0" fitWidth="348.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/logo.png" />
+               </image>
+            </ImageView>
+            <VBox alignment="CENTER_LEFT" spacing="5.0">
+               <children>
+                  <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Email" textAlignment="CENTER">
+                     <font>
+                        <Font size="22.0" />
+                     </font>
+                     <stroke>
+                        <LinearGradient endX="1.0" endY="1.0">
+                           <stops>
+                              <Stop>
+                                 <color>
+                                    <Color red="0.557894766330719" green="0.06612085551023483" blue="0.06612085551023483" />
+                                 </color>
+                              </Stop>
+                              <Stop offset="1.0">
+                                 <color>
+                                    <Color red="1.0" green="1.0" blue="1.0" />
+                                 </color>
+                              </Stop>
+                           </stops>
+                        </LinearGradient>
+                     </stroke>
+                  </Text>
+                  <TextField fx:id="email" prefWidth="500.0" promptText="support@akcallers.com" styleClass="logintextfield" />
+                  <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Password" textAlignment="CENTER">
+                     <font>
+                        <Font size="22.0" />
+                     </font>
+                  </Text>
+                  <PasswordField fx:id="password" prefWidth="500.0" promptText="Enter your password big boy" styleClass="logintextfield" VBox.vgrow="ALWAYS" />
+               </children>
+            </VBox>
+            <Button fx:id="login" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onLogin" prefWidth="222.0" styleClass="loginbutton" text="Click to log-in" textAlignment="CENTER" />
+            <Button fx:id="settings" mnemonicParsing="false" onAction="#onUserSettings" prefHeight="39.0" prefWidth="36.0" styleClass="loginbutton">
+               <graphic>
+                  <ImageView fitHeight="22.0" fitWidth="29.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/setting.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

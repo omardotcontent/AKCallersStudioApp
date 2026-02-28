@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane fx:id="main" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" style="-fx-background-radius: 10px;" styleClass="boxdarker" stylesheets="@../Main.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="me.omaromar93.akcallersstudioapp.SettingsController">
+   <center>
+      <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" spacing="15.0" BorderPane.alignment="TOP_LEFT">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Rendering Engine">
+                     <font>
+                        <Font size="57.0" />
+                     </font></Text>
+                  <ChoiceBox fx:id="render" maxWidth="1.7976931348623157E308" styleClass="box" HBox.hgrow="ALWAYS" />
+                  <Text opacity="0.41" strokeType="OUTSIDE" strokeWidth="0.0" text="Restart is Required" />
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" layoutX="20.0" layoutY="64.0" spacing="10.0">
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Left-Layout Mode">
+                     <font>
+                        <Font size="22.0" />
+                     </font>
+                  </Text>
+                  <CheckBox fx:id="layout" mnemonicParsing="false" onAction="#onLayout" textAlignment="CENTER" />
+                  <Text opacity="0.41" strokeType="OUTSIDE" strokeWidth="0.0" text="Both you and user will be on the left side" />
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" layoutX="20.0" layoutY="20.0" spacing="10.0">
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Animations">
+                     <font>
+                        <Font size="22.0" />
+                     </font>
+                  </Text>
+                  <CheckBox fx:id="animations" mnemonicParsing="false" onAction="#onAnimations" textAlignment="CENTER" />
+                  <Text opacity="0.41" strokeType="OUTSIDE" strokeWidth="0.0" text="Reduces Performance" />
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Sounds">
+                     <font>
+                        <Font size="22.0" />
+                     </font>
+                  </Text>
+                  <CheckBox fx:id="sounds" mnemonicParsing="false" onAction="#onSounds" textAlignment="CENTER" />
+               </children>
+            </HBox>
+            <Button fx:id="logout" mnemonicParsing="false" onAction="#onLogout" text="Log out" />
+            <Separator prefWidth="200.0" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Graphics Settings" />
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Bigger GUI Scale">
+                     <font>
+                        <Font size="22.0" />
+                     </font>
+                  </Text>
+                  <CheckBox fx:id="highdpi" mnemonicParsing="false" onAction="#onHighDPI" textAlignment="CENTER" />
+                  <Text opacity="0.41" strokeType="OUTSIDE" strokeWidth="0.0" text="Enlarges the UI" />
+               </children>
+            </HBox>
+            <VBox fx:id="graphicsoptions" spacing="15.0" />
+            <Separator opacity="0.0" prefHeight="70.0" prefWidth="495.0" />
+            <Text layoutX="20.0" layoutY="117.0" opacity="0.41" strokeType="OUTSIDE" strokeWidth="0.0" text="AKCallers Studio App 1.0" />
+            <Text opacity="0.41" strokeType="OUTSIDE" strokeWidth="0.0" text="Abdelaziz Mohamed - MacOS Tester  " />
+            <Text layoutX="20.0" layoutY="219.0" opacity="0.41" strokeType="OUTSIDE" strokeWidth="0.0" text="Yousife Sayed - Windows Tester" />
+            <Text opacity="0.41" strokeType="OUTSIDE" strokeWidth="0.0" text="Made by Omar Hossam Eldin Mostafa (OmarOmar93)" />
+         </children>
+         <BorderPane.margin>
+            <Insets />
+         </BorderPane.margin>
+         <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </padding>
+      </VBox>
+   </center>
+</BorderPane>

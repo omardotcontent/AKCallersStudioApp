@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<HBox alignment="CENTER_LEFT" spacing="10.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Text fx:id="text" strokeType="OUTSIDE" strokeWidth="0.0" text="Left-Layout Mode">
+         <font>
+            <Font size="22.0" />
+         </font>
+      </Text>
+      <CheckBox fx:id="toggle" mnemonicParsing="false" textAlignment="CENTER" />
+      <Text fx:id="caption" opacity="0.41" strokeType="OUTSIDE" strokeWidth="0.0" text="Both you and user will be on the left side" />
+   </children>
+</HBox>
